@@ -3,6 +3,7 @@
 ![GitHub](https://img.shields.io/github/license/fermat01/breast-cancer-mlops?style=flat)
 [![Made with
 MLflow](https://img.shields.io/badge/Made%20with-mlflow-ff5d01.svg?logo=mlflow)](https://mlflow.org/)
+[![GHCR Pulls](https://ghcr-badge.elias.eu.org/shield/fermat01/breast-cancer-mlops/breast-cancer-mlops)](https://github.com/fermat01/breast-cancer-mlops/pkgs/container/breast-cancer-mlops)
 ![GitHub top
 language](https://img.shields.io/github/languages/top/fermat01/breast-cancer-mlops?style=flat)
 ![GitHub language
@@ -10,6 +11,7 @@ count](https://img.shields.io/github/languages/count/fermat01/breast-cancer-mlop
 ![GitHub last
 commit](https://img.shields.io/github/last-commit/fermat01/breast-cancer-mlops?style=flat)
 ![ViewCount](https://views.whatilearened.today/views/github/fermat01/breast-cancer-mlops.svg?cache=remove)
+
 
 A production-oriented **end-to-end MLOps platform** for training,
 registering, serving, testing, and monitoring a breast cancer
@@ -181,10 +183,7 @@ experimentation.
 -   **Logging:** Application logs cover startup, model
     resolution/loading, predictions, validation failures, and errors.
 
-<br>
-![minio-model-artifact](images/minio_model_artifact.png)
 
-<br>
 
 ------------------------------------------------------------------------
 
@@ -495,26 +494,16 @@ curl http://localhost:8001/metrics
 
 ## API Endpoints
 
-  ------------------------------------------------------------------------
-  Method                  Endpoint                 Description
-  ----------------------- ------------------------ -----------------------
-  `GET`                   `/`                      Service metadata and
-                                                   useful links
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/` | Service metadata and useful links |
+| `GET` | `/api/v1/health` | Application health |
+| `GET` | `/api/v1/health/ready` | Readiness and model availability |
+| `GET` | `/api/v1/model` | Loaded MLflow model information |
+| `POST` | `/api/v1/predictions` | Generate a breast cancer classification prediction |
+| `GET` | `/metrics` | Prometheus metrics |
 
-  `GET`                   `/api/v1/health`         Application health
-
-  `GET`                   `/api/v1/health/ready`   Readiness and model
-                                                   availability
-
-  `GET`                   `/api/v1/model`          Loaded MLflow model
-                                                   information
-
-  `POST`                  `/api/v1/predictions`    Generate a breast
-                                                   cancer classification
-                                                   prediction
-
-  `GET`                   `/metrics`               Prometheus metrics
-  ------------------------------------------------------------------------
+<br>
 
 `/api/v1/predictions` intentionally accepts `POST`, not `GET`, because
 inference requires a validated request payload containing the model
@@ -804,6 +793,8 @@ The pipeline automatically:
 - Runs the **pytest** test suite
 - Validates the Docker image build
 - Publishes Docker images to **GitHub Container Registry (GHCR)** on pushes to `main`
+
+**Docker image package:** [breast-cancer-mlops on GHCR](https://github.com/fermat01/breast-cancer-mlops/pkgs/container/breast-cancer-mlops)
 
 ```text
 Pull Request / Push
